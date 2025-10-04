@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toss Mafia [Estd_2022]</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Open Sans',sans-serif; }
+  body {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: url('https://images.unsplash.com/photo-1508182315872-c2458912c83b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    color:#fff;
+    text-align:center;
+  }
+  .hero {
+    background: rgba(0,0,0,0.75);
+    padding:30px;
+    border-radius:15px;
+    animation: fadeIn 1s ease-in;
+  }
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+  h1 { font-family:'Oswald',sans-serif; font-size:2.5em; color:#ff0000; text-shadow:0 0 10px #ff0000; margin-bottom:10px; animation: popUp 1s ease; }
+  h2 { font-size:1.5em; margin-bottom:20px; animation: popUp 1.2s ease; }
+  @keyframes popUp { from {transform: scale(0.8); opacity:0;} to {transform: scale(1); opacity:1;} }
+
+  .counter { font-size:1.2em; margin:20px 0; }
+  .timer { font-size:2em; margin:20px 0; }
+  .points ul { list-style:none; padding:0; margin:20px 0; }
+  .points li { margin:10px 0; font-size:1.1em; }
+
+  .button a {
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px 0;
+    background:#ff0000;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    box-shadow:0 0 10px #ff0000;
+    opacity:0;
+    transform: translateY(20px);
+    transition:0.5s;
+  }
+  .button a.show { opacity:1; transform: translateY(0); }
+  .button a:hover { background:#990000; box-shadow:0 0 20px #ff0000; }
+
+  .footer { margin-top:30px; font-size:0.9em; color:#888; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Toss Mafia [Estd_2022]</h1>
+  <h2>CRICKET KA ASLI GODFATHER</h2>
+  <div class="counter">Free Joining Ends In</div>
+  <div class="timer" id="countdown">1:00</div>
+  <div class="points">
+    <ul>
+      <li><i class="fa-solid fa-share"></i> 2023 IPL - 65/66 Pass</li>
+      <li><i class="fa-solid fa-share"></i> 2024 IPL - 30/30 Pass</li>
+      <li><i class="fa-solid fa-share"></i> Tipping Industry Ka Baap!</li>
+    </ul>
+  </div>
+  <div class="button">
+    <a href="https://t.me/+W3Oi5AhhMP4xMmM1" id="mainBtn">SUBSCRIBE FOR FREE <i class="fa-brands fa-telegram"></i></a>
+    <a href="#" id="timeBtn">Time-Based Action</a>
+  </div>
+  <div class="footer">© 2022 Toss Mafia | Dark Empire</div>
+</div>
+
+<script>
+let remainingSeconds = 60;
+function updateCountdown() {
+  let minutes = Math.floor(remainingSeconds / 60);
+  let seconds = remainingSeconds % 60;
+  document.getElementById("countdown").innerHTML = minutes + ":" + (seconds<10?"0"+seconds:seconds);
+  remainingSeconds--;
+  if(remainingSeconds < 0) remainingSeconds = 60;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Animate main button immediately
+document.getElementById('mainBtn').classList.add('show');
+
+// Show time-delay button after 5 seconds
+setTimeout(() => {
+  document.getElementById('timeBtn').classList.add('show');
+}, 5000);
+</script>
+</body>
+</html>
